@@ -417,8 +417,10 @@
             white-space: nowrap;
         }
 
-        .br {
-            display: none;
+        .btn-donate .br {
+            display: block;
+            flex: 0 0 100%;
+            height: 0;
         }
 
         .btn svg {
@@ -444,30 +446,27 @@
             background: linear-gradient(90deg, #ff4b1f 0%, #ff7324 40%, #ff9436 75%, #ffc04d 100%);
             box-shadow: 0 0 12px rgba(255, 100, 30, .45);
             will-change: transform;
-            animation: donatePulse 1.8s ease-in-out infinite;
+            /* Пики сдвинуты на треть цикла. Свет уходит с одной кнопки
+               с той же скоростью, с какой появляется на следующей. */
+            --phase: -1.1s;
+            --cycle: 3.3s;
+            --flow: cubic-bezier(.37, 0, .63, 1);
+            animation: donatePulse var(--cycle) var(--flow) var(--phase) infinite;
         }
 
-        .btn-donate.second {
-            animation-delay: .9s;
-        }
+        .btn-donate + .btn-donate { --phase: 0s; }
+        .btn-donate + .btn-donate + .btn-donate { --phase: -2.2s; }
 
-        /* внешнее свечение: статичная тень, меняется только opacity */
         .btn-donate .halo {
             position: absolute;
             z-index: -1;
             inset: 0;
             border-radius: inherit;
-            box-shadow: 0 0 26px 4px rgba(255, 140, 40, .75), 0 0 50px 8px rgba(255, 75, 15, .35);
+            box-shadow: 0 0 26px 4px rgba(255, 151, 43, .78), 0 0 48px 7px rgba(255, 75, 15, .39);
             opacity: 0;
-            will-change: opacity;
-            animation: haloFade 1.8s ease-in-out infinite;
+            animation: haloFade var(--cycle) var(--flow) var(--phase) infinite;
         }
 
-        .btn-donate.second .halo {
-            animation-delay: .9s;
-        }
-
-        /* бегущий блик, обрезанный по форме кнопки */
         .btn-donate .fx {
             position: absolute;
             z-index: 1;
@@ -480,18 +479,11 @@
         .btn-donate .fx::before {
             content: "";
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 90px;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 240, 200, .7) 50%, transparent);
-            transform: translate3d(-120px, 0, 0) skewX(-20deg);
-            will-change: transform;
-            animation: shine 2.6s linear infinite;
-        }
-
-        .btn-donate.second .fx::before {
-            animation-delay: 1.3s;
+            inset: -80% -10%;
+            background: linear-gradient(168deg, transparent 12%, rgba(255, 222, 128, .12) 36%,
+                rgba(255, 246, 206, .50) 50%, rgba(255, 222, 128, .12) 64%, transparent 88%);
+            opacity: 0;
+            animation: shine var(--cycle) linear var(--phase) infinite;
         }
 
         .btn-donate .tag {
@@ -503,66 +495,32 @@
         }
 
         .btn-donate .heart {
-            will-change: transform;
-            animation: heartBeat 1.8s ease-in-out infinite;
-        }
-
-        .btn-donate.second .heart {
-            animation-delay: .9s;
+            transform-origin: center;
+            animation: heartBeat var(--cycle) var(--flow) var(--phase) infinite;
         }
 
         @keyframes donatePulse {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.04);
-            }
+            0%, 66.666667%, 100% { transform: scale(1); }
+            33.333333% { transform: scale(1.034); }
         }
 
         @keyframes haloFade {
-
-            0%,
-            100% {
-                opacity: 0;
-            }
-
-            50% {
-                opacity: 1;
-            }
+            0%, 66.666667%, 100% { opacity: 0; }
+            33.333333% { opacity: 1; }
         }
 
         @keyframes shine {
-            from {
-                transform: translate3d(-120px, 0, 0) skewX(-20deg);
-            }
-
-            to {
-                transform: translate3d(520px, 0, 0) skewX(-20deg);
-            }
+            0% { transform: translateY(-50%); opacity: 0; }
+            33.333333% { transform: translateY(0); opacity: 1; }
+            66.666667% { transform: translateY(50%); opacity: 0; }
+            100% { transform: translateY(-50%); opacity: 0; }
         }
 
         @keyframes heartBeat {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            25% {
-                transform: scale(1.25);
-            }
-
-            40% {
-                transform: scale(.95);
-            }
-
-            55% {
-                transform: scale(1.15);
-            }
+            0%, 66.666667%, 100% { transform: scale(1); }
+            24% { transform: scale(1.18); }
+            32% { transform: scale(1.08); }
+            41% { transform: scale(1.22); }
         }
 
         .footer {
@@ -605,41 +563,10 @@
                 font-size: 17px;
             }
 
-            .br {
-                display: block;
-                flex-basis: 100%;
-                height: 0;
-            }
-
             .btn-donate .tag {
                 font-size: 12.5px;
             }
 
-            .btn-donate .fx::before {
-                animation-name: shineMobile;
-            }
-
-            @keyframes donatePulse {
-
-                0%,
-                100% {
-                    transform: scale(1);
-                }
-
-                50% {
-                    transform: scale(1.03);
-                }
-            }
-
-            @keyframes shineMobile {
-                from {
-                    transform: translate3d(-120px, 0, 0) skewX(-20deg);
-                }
-
-                to {
-                    transform: translate3d(420px, 0, 0) skewX(-20deg);
-                }
-            }
         }
 
         @media (max-width: 340px) {
@@ -745,7 +672,7 @@
                         class="tag">Украина</span>
                 </a>
 
-                <a class="btn btn-donate second" data-goatcounter-click="click-donate-rf"
+                <a class="btn btn-donate" data-goatcounter-click="click-donate-rf"
                     data-goatcounter-title="Донат РФ (DonatePay)" href="https://donatepay.ru/don/1529496"
                     target="_blank" rel="noopener">
                     <span class="halo"></span><span class="fx"></span>
