@@ -454,8 +454,13 @@
             animation: donatePulse var(--cycle) var(--flow) var(--phase) infinite;
         }
 
-        .btn-donate + .btn-donate { --phase: 0s; }
-        .btn-donate + .btn-donate + .btn-donate { --phase: -2.2s; }
+        .btn-donate+.btn-donate {
+            --phase: 0s;
+        }
+
+        .btn-donate+.btn-donate+.btn-donate {
+            --phase: -2.2s;
+        }
 
         .btn-donate .halo {
             position: absolute;
@@ -481,7 +486,7 @@
             position: absolute;
             inset: -80% -10%;
             background: linear-gradient(168deg, transparent 12%, rgba(255, 222, 128, .12) 36%,
-                rgba(255, 246, 206, .50) 50%, rgba(255, 222, 128, .12) 64%, transparent 88%);
+                    rgba(255, 246, 206, .50) 50%, rgba(255, 222, 128, .12) 64%, transparent 88%);
             opacity: 0;
             animation: shine var(--cycle) linear var(--phase) infinite;
         }
@@ -500,27 +505,72 @@
         }
 
         @keyframes donatePulse {
-            0%, 66.666667%, 100% { transform: scale(1); }
-            33.333333% { transform: scale(1.034); }
+
+            0%,
+            66.666667%,
+            100% {
+                transform: scale(1);
+            }
+
+            33.333333% {
+                transform: scale(1.034);
+            }
         }
 
         @keyframes haloFade {
-            0%, 66.666667%, 100% { opacity: 0; }
-            33.333333% { opacity: 1; }
+
+            0%,
+            66.666667%,
+            100% {
+                opacity: 0;
+            }
+
+            33.333333% {
+                opacity: 1;
+            }
         }
 
         @keyframes shine {
-            0% { transform: translateY(-50%); opacity: 0; }
-            33.333333% { transform: translateY(0); opacity: 1; }
-            66.666667% { transform: translateY(50%); opacity: 0; }
-            100% { transform: translateY(-50%); opacity: 0; }
+            0% {
+                transform: translateY(-50%);
+                opacity: 0;
+            }
+
+            33.333333% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            66.666667% {
+                transform: translateY(50%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(-50%);
+                opacity: 0;
+            }
         }
 
         @keyframes heartBeat {
-            0%, 66.666667%, 100% { transform: scale(1); }
-            24% { transform: scale(1.18); }
-            32% { transform: scale(1.08); }
-            41% { transform: scale(1.22); }
+
+            0%,
+            66.666667%,
+            100% {
+                transform: scale(1);
+            }
+
+            24% {
+                transform: scale(1.18);
+            }
+
+            32% {
+                transform: scale(1.08);
+            }
+
+            41% {
+                transform: scale(1.22);
+            }
         }
 
         .footer {
@@ -658,18 +708,6 @@
                     </svg>
                     <span class="nw">Поддержать разработку</span><span class="br"></span><span
                         class="tag">Украина/Европа/Мир</span>
-                </a>
-
-                <a class="btn btn-donate" data-goatcounter-click="click-donate-ua-world"
-                    data-goatcounter-title="Донат Украина (Donatello)"
-                    href="https://donatello.to/TryzubGameWorld?g=sbor-na-razvitie-igry" target="_blank" rel="noopener">
-                    <span class="halo"></span><span class="fx"></span>
-                    <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21Z" />
-                    </svg>
-                    <span class="nw">Поддержать разработку</span><span class="br"></span><span
-                        class="tag">Украина</span>
                 </a>
 
                 <a class="btn btn-donate" data-goatcounter-click="click-donate-rf"
